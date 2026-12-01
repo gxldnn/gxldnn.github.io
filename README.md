@@ -6,7 +6,7 @@
 Linux, Active Directory, Azure y Microsoft 365.
 Aprendiendo programación de bajo nivel e ingeniería inversa.
 
-[**Ver la web**](https://gxldnn.github.io) · [LinkedIn](https://www.linkedin.com/in/jan-ribera-martin)
+[**Ver la web**](https://gxldnn.github.io) · [LinkedIn](https://www.linkedin.com/in/janribera)
 
 ![Astro](https://img.shields.io/badge/Astro-5-0d1117?style=flat-square&logo=astro&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-desplegado-0a4fe0?style=flat-square&logo=github&logoColor=white)
