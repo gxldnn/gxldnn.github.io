@@ -1,0 +1,262 @@
+---
+const name = 'Jan Ribera Martín';
+const bytes = [...new TextEncoder().encode(name)];
+const rows = [];
+for (let i = 0; i < bytes.length; i += 8) rows.push({ off: i, bytes: bytes.slice(i, i + 8) });
+const hex = (b) => b.toString(16).padStart(2, '0');
+const ch = (b) => (b === 0x20 ? '\u00a0' : b > 0x20 && b < 0x7f ? String.fromCharCode(b) : '.');
+const favicon =
+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a4fe0'/><text x='16' y='23' font-size='20' font-family='monospace' text-anchor='middle' fill='white'>J</text></svg>";
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jan Ribera Martín · Admininstrador de Sistemas</title>
+    <meta name="description" content="Admininstrador de Sistemas en Barcelona: Linux, Active Directory, Azure y Microsoft 365. Aprendiendo programación de bajo nivel e ingeniería inversa." />
+    <link rel="icon" href={favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1 id="name" data-text={name} aria-label={name}>{name}</h1>
+        <p class="lede">
+          Admininstrador de Sistemas en Barcelona. De día, Linux, Active Directory, Azure y Microsoft 365.
+          Cuando puedo, mirando cómo funcionan las cosas por dentro.
+        </p>
+        <div class="dump" aria-hidden="true">
+          {rows.map((r) => (
+            <div class="row">
+              <span class="off">{r.off.toString(16).padStart(8, '0')}</span>
+              <span class="hx">{r.bytes.map((b, j) => <span data-i={r.off + j}>{hex(b)}</span>)}</span>
+              <span class="asc">{r.bytes.map((b, j) => <span data-i={r.off + j}>{ch(b)}</span>)}</span>
+            </div>
+          ))}
+        </div>
+      </header>
+
+      <section>
+        <h2>Sobre mí</h2>
+        <div>
+          <p>
+            Trabajo con infraestructura real en el Consorci de Salut i Social de Catalunya: servidores Linux,
+            usuarios y permisos en Active Directory, identidades en Entra ID, Azure y Microsoft 365.
+            Me gusta que las cosas funcionen y que los compañeros no noten que han dejado de hacerlo.
+          </p>
+          <p>
+            Ahora quiero ir más abajo en la pila: programación de bajo nivel e ingeniería inversa.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experiencia</h2>
+        <div>
+          <h3>Admininstrador de Sistemas</h3>
+          <p class="meta">Consorci de Salut i Social de Catalunya, Barcelona. Desde noviembre de 2025.</p>
+          <ul>
+            <li>Administro servidores Linux: instalación, configuración, actualizaciones e incidencias en servicios críticos.</li>
+            <li>Gestiono Active Directory: altas y bajas, grupos, políticas y permisos.</li>
+            <li>Administro identidades y accesos en Microsoft Entra ID y Azure.</li>
+            <li>Soporte y administración de Microsoft 365 y SharePoint, con permisos por grupos.</li>
+            <li>Superviso la red corporativa y reparo los servidores de monitorización.</li>
+            <li>Despliego y actualizo software con la mínima interrupción para el equipo.</li>
+            <li>Atiendo incidencias de usuarios, administro la impresión y llevo el inventario de equipos.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Con qué trabajo</h2>
+        <dl>
+          <dt>Sistemas</dt><dd>Linux, Active Directory, servidores de impresión y monitorización</dd>
+          <dt>Cloud e identidad</dt><dd>Microsoft Entra ID, Azure</dd>
+          <dt>Microsoft 365</dt><dd>SharePoint, Power BI (nivel básico), permisos por grupos</dd>
+          <dt>Red y soporte</dt><dd>Conectividad, diagnóstico de incidencias, atención al usuario</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Formación</h2>
+        <div>
+          <h3>Administració de Sistemes Informàtics en Xarxa</h3>
+          <p class="meta">Escola del Treball, Barcelona. Septiembre de 2023 a marzo de 2025.</p>
+          <p>Castellano y catalán nativos. Inglés B2.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Escríbeme</h2>
+        <div class="links">
+          <a href="mailto:riberajan@gmail.com">riberajan@gmail.com</a>
+          <a href="https://www.linkedin.com/in/jan-ribera-martin" rel="me noopener">LinkedIn</a>
+          <a href="https://github.com/gxldnn" rel="me noopener">GitHub</a>
+        </div>
+      </section>
+
+      <footer>© 2026 Jan Ribera Martín</footer>
+    </main>
+
+    <script>
+      const root = document.documentElement;
+      const h = document.getElementById('name');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function decode() {
+        if (!h || reduce) { root.classList.add('go'); return; }
+        const text = h.dataset.text || '';
+        h.textContent = '';
+        const spans = [];
+        text.split(' ').forEach((word, w, all) => {
+          const wrap = document.createElement('span');
+          wrap.className = 'word';
+          [...word].forEach((c) => {
+            const s = document.createElement('span');
+            s.className = 'ch';
+            s.textContent = c;
+            wrap.append(s);
+            spans.push({ s, c });
+          });
+          h.append(wrap);
+          if (w < all.length - 1) h.append(' ');
+        });
+        spans.forEach(({ s }) => { s.style.width = s.getBoundingClientRect().width + 'px'; });
+        root.classList.add('go');
+        const glyphs = '0123456789abcdef';
+        const t0 = performance.now();
+        const tick = (t) => {
+          let done = true;
+          spans.forEach(({ s, c }, i) => {
+            if (t - t0 < 400 + i * 60) {
+              done = false;
+              s.textContent = glyphs[Math.floor(Math.random() * 16)];
+              s.classList.add('scr');
+            } else {
+              s.textContent = c;
+              s.classList.remove('scr');
+            }
+          });
+          if (done) h.textContent = text;
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(decode);
+      setTimeout(() => root.classList.add('go'), 2500);
+
+      document.querySelectorAll('.dump [data-i]').forEach((el) => {
+        const set = (on) =>
+          document.querySelectorAll(`.dump [data-i="${el.dataset.i}"]`).forEach((x) => x.classList.toggle('on', on));
+        el.addEventListener('mouseenter', () => set(true));
+        el.addEventListener('mouseleave', () => set(false));
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #e8ebee;
+        --ink: #10141a;
+        --mute: #566070;
+        --rule: #c3c9d1;
+        --acc: #0a4fe0;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #0d1117; --ink: #e7eaef; --mute: #8a94a3; --rule: #262d38; --acc: #82a8ff; }
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--bg); }
+      body {
+        margin: 0;
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 52rem; margin: 0 auto; padding: clamp(3rem, 10vw, 7rem) 1.5rem 3rem; }
+
+      .js:not(.go) #name { opacity: 0; }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 9.5vw, 5.75rem);
+        font-weight: 700;
+        font-stretch: 82%;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .word { white-space: nowrap; }
+      .ch { display: inline-block; text-align: center; }
+      .ch.scr { color: var(--acc); font-family: 'IBM Plex Mono', monospace; font-weight: 400; letter-spacing: 0; }
+
+      .lede { max-width: 34rem; margin: 1.75rem 0 0; font-size: 1.3rem; line-height: 1.45; }
+
+      .dump {
+        margin-top: 2.5rem;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.8rem;
+        line-height: 1.7;
+        color: var(--mute);
+        animation: appear 0.8s ease both;
+      }
+      .dump .row { display: flex; gap: 2ch; }
+      .dump .hx { display: inline-flex; gap: 0.7ch; }
+      .dump .asc { display: inline-flex; }
+      .dump [data-i] { transition: color 0.15s; cursor: default; }
+      .dump .on { color: var(--acc); }
+      @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+      section {
+        display: grid;
+        grid-template-columns: 10rem 1fr;
+        gap: 0.75rem 2rem;
+        padding-block: 2.25rem;
+        border-top: 1px solid var(--rule);
+      }
+      section:first-of-type { margin-top: 4.5rem; }
+      h2 { margin: 0; font-size: 1rem; font-weight: 500; color: var(--mute); line-height: 1.9; }
+      h3 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+      p { margin: 0 0 1em; max-width: 38rem; }
+      p:last-child { margin-bottom: 0; }
+      .meta { color: var(--mute); margin: 0.15rem 0 1.1rem; }
+
+      ul { margin: 0; padding: 0; list-style: none; max-width: 38rem; }
+      li { position: relative; padding-left: 1.2rem; margin-bottom: 0.45rem; }
+      li::before { content: '–'; position: absolute; left: 0; color: var(--mute); }
+
+      dl { margin: 0; display: grid; grid-template-columns: 10rem 1fr; gap: 0.5rem 1.5rem; max-width: 38rem; }
+      dt { font-weight: 600; }
+      dd { margin: 0; }
+
+      .links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 1.15rem; }
+      a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--rule);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+        transition: color 0.2s, text-decoration-color 0.2s;
+      }
+      a:hover { color: var(--acc); text-decoration-color: currentColor; }
+      a:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 2px; }
+
+      footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--mute); font-size: 0.9rem; }
+
+      @media (max-width: 42rem) {
+        section { grid-template-columns: 1fr; }
+        dl { grid-template-columns: 1fr; gap: 0 0; }
+        dd { margin-bottom: 0.75rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dump { animation: none; }
+        * { transition: none !important; }
+      }
+    </style>
+  </body>
+</html>
